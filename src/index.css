@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  /* Premium Palette derived from Logo */
+  --color-primary: #5D433F;     /* Deep Coffee Brown */
+  --color-secondary: #F8F1EE;   /* Ultra Light Cream */
+  --color-accent: #B08983;      /* Muted Rosy Brown */
+  --color-background: #FAF8F6; /* Soft Off-White */
+  --color-contrast: #2D1A18;   /* Near-Black Brown */
+  --color-highlight: #D8C3BD;  /* Soft Warm Gray */
+
+  --font-display: "Outfit", "Inter", sans-serif;
+  --font-sans: "Inter", sans-serif;
+
+  --radius-premium: 2rem;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-contrast font-sans selection:bg-accent/30;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/40 backdrop-blur-xl border border-white/20 shadow-xl;
+  }
+  
+  .shimmer {
+    @apply relative overflow-hidden before:absolute before:inset-0 before:-translate-x-full before:animate-[shimmer_2.5s_infinite] before:bg-gradient-to-r before:from-transparent before:via-white/10 before:to-transparent;
+  }
+
+  .nav-blur {
+    @apply bg-background/70 backdrop-blur-2xl border-b border-primary/5;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap');
